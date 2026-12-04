@@ -19,8 +19,9 @@
 					:date="post.date"
 					:badge="post.badge"
 					:to="post.to"
-					:class="post.color ? 'border-2' : undefined"
-					:style="post.color ? { borderColor: post.color } : undefined"
+					:style="
+						post.color ? { border: `2px solid ${post.color}`, borderRadius: 'inherit' } : undefined
+					"
 					hydrate-on-visible
 				>
 					<template #header>

@@ -185,29 +185,22 @@
 			</div>
 		</UFormField>
 
-		<UFormField
-			label="Accent Color"
-			name="color"
-			help="Replaces the site color on this post. Leave empty to use the site color."
-		>
-			<div class="flex items-center gap-2">
-				<input
-					v-model="state.color"
-					type="color"
-					class="h-9 w-16 cursor-pointer rounded border border-gray-300 dark:border-gray-700"
-					:disabled="loading"
-				/>
-				<UButton
-					v-if="state.color"
-					color="neutral"
-					variant="outline"
-					:disabled="loading"
-					@click="state.color = ''"
-				>
-					Clear
-				</UButton>
-			</div>
-		</UFormField>
+		<div class="space-y-2">
+			<UCheckbox
+				v-model="customColor"
+				label="Custom accent color"
+				description="Replaces the site color on this post. Off uses the site color."
+				:disabled="loading"
+			/>
+			<input
+				v-if="customColor"
+				v-model="state.color"
+				type="color"
+				aria-label="Accent color"
+				class="h-9 w-16 cursor-pointer rounded border border-gray-300 dark:border-gray-700"
+				:disabled="loading"
+			/>
+		</div>
 
 		<UCheckbox
 			v-if="isAdmin"
@@ -390,6 +383,19 @@ const store = reactive<Record<PostType, { content: string; media: MediaItem[] }>
 	video: { content: '', media: [] },
 	music: { content: '', media: [] }
 });
+const config = useRuntimeConfig();
+// the picker only shows while this is on, so a post without a color never stores one
+const customColor = computed({
+	get: () => !!state.color,
+	set: (on: boolean) => {
+		state.color = on ? siteAccent() : '';
+	}
+});
+function siteAccent() {
+	const site = settings.value.themeColor || config.public.themeColor || '';
+	return /^#[0-9a-f]{6}$/i.test(site) ? site : '#3b82f6';
+}
+
 const mediaBusy = ref(false);
 const editorKey = ref(0);
 

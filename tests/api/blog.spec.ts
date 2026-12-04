@@ -76,6 +76,30 @@ test.describe('blog API', () => {
 		}
 	});
 
+	test('a post saved without a color stores none', async ({ request }) => {
+		await loginViaApi(request);
+		const slug = `no-color-${Date.now()}`;
+		const post = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: 'No Color',
+						slug,
+						content: 'A post without an accent color, long enough to pass validation.',
+						tags: []
+					}
+				}
+			})
+		).json();
+
+		try {
+			const found = await (await request.get('/api/blog/find', { params: { slug } })).json();
+			expect(found.color).toBeUndefined();
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+
 	test('GET /api/blog/list is public and returns array', async ({ request }) => {
 		const res = await request.get('/api/blog/list');
 		expect(res.ok()).toBe(true);

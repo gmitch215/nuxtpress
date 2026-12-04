@@ -28,6 +28,47 @@ test.describe('post creation, viewing, deletion', () => {
 		}
 	});
 
+	test('a post color draws its card border, and a post without one has none', async ({
+		page,
+		request
+	}) => {
+		const stamp = Date.now();
+		const plain = await createPost(request, {
+			title: `Plain card ${stamp}`,
+			slug: `plain-card-${stamp}`,
+			content: 'A post without an accent color, long enough to pass validation.'
+		});
+		const colored = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: `Colored card ${stamp}`,
+						slug: `colored-card-${stamp}`,
+						content: 'A post with an accent color, long enough to pass validation.',
+						tags: [],
+						color: '#ff0000'
+					}
+				}
+			})
+		).json();
+
+		try {
+			await page.goto('/');
+			await waitForHydration(page);
+			await expect(page.getByRole('link', { name: `Colored card ${stamp}` }).first()).toHaveCSS(
+				'border-top-color',
+				'rgb(255, 0, 0)'
+			);
+			await expect(page.getByRole('link', { name: `Plain card ${stamp}` }).first()).toHaveCSS(
+				'border-top-width',
+				'0px'
+			);
+		} finally {
+			await deletePost(request, plain.id);
+			await deletePost(request, colored.id);
+		}
+	});
+
 	test('create post via API and view it on home', async ({ page, request }) => {
 		const slug = `test-post-${Date.now()}`;
 		const post = await createPost(request, {
