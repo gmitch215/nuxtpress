@@ -41,7 +41,7 @@ export default defineNuxtConfig({
 		session: {
 			password:
 				process.env.NUXT_SESSION_PASSWORD ||
-				(process.env.NODE_ENV === 'production'
+				(process.env.NODE_ENV === 'production' || process.env.NUXTPRESS_SESSION_KV
 					? ''
 					: 'dev_only_session_secret_at_least_32_chars_long_xx'),
 			cookie: {

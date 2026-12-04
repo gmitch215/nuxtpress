@@ -5,6 +5,7 @@ const isCI = !!process.env.CI;
 const COVERAGE = process.env.COVERAGE === '1';
 const BASE_URL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:8787';
 const SETUP_URL = process.env.PLAYWRIGHT_SETUP_URL || 'http://127.0.0.1:8788';
+const SESSION_KV_URL = process.env.PLAYWRIGHT_SESSION_KV_URL || 'http://127.0.0.1:8789';
 
 const APP_MODULE_RE = /\/_nuxt\/(?!@(?:id|fs)\/).+?\.(?:vue|ts)(?:\?|$)/;
 const SERVER_COVERAGE_DIR = fileURLToPath(new URL('./.v8-coverage', import.meta.url));
@@ -68,6 +69,16 @@ export default defineConfig({
 			timeout: 240_000,
 			stdout: 'pipe',
 			stderr: 'pipe'
+		},
+		{
+			// no NUXT_SESSION_PASSWORD, so sessions are sealed with the KV-generated password
+			// that production uses; the other lanes always have the env var and never reach that path
+			command: 'bun run dev:session-kv-test',
+			url: `${SESSION_KV_URL}/api/setup/status`,
+			reuseExistingServer: false,
+			timeout: 240_000,
+			stdout: 'pipe',
+			stderr: 'pipe'
 		}
 	],
 	use: {
@@ -84,8 +95,13 @@ export default defineConfig({
 			use: { ...devices['Desktop Chrome'], baseURL: SETUP_URL }
 		},
 		{
+			name: 'session-kv',
+			testMatch: /session-kv\.spec\.ts$/,
+			use: { ...devices['Desktop Chrome'], baseURL: SESSION_KV_URL }
+		},
+		{
 			name: 'chromium',
-			testIgnore: /setup-flow\.spec\.ts$/,
+			testIgnore: [/setup-flow\.spec\.ts$/, /session-kv\.spec\.ts$/],
 			use: { ...devices['Desktop Chrome'] }
 		}
 	]
