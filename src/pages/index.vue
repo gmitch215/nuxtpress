@@ -32,15 +32,16 @@
 			color="primary"
 			variant="outline"
 			size="lg"
+			title="Log In"
 			@click="loginOpen = true"
-			>Log In</UButton
-		>
+		/>
 		<UButton
 			v-if="loggedIn"
 			icon="material-symbols:settings"
 			color="error"
 			variant="outline"
 			size="lg"
+			title="Settings"
 			@click="settingsOpen = true"
 		/>
 		<UButton
@@ -150,18 +151,23 @@
 			</div>
 		</template>
 		<template #body>
-			<LazyBlogForm
-				mode="create"
-				@cancel="
-					newPostOpen = false;
-					newPostFullscreen = false;
-				"
-				@submit="
-					newPostOpen = false;
-					newPostFullscreen = false;
-					refreshPosts();
-				"
-			/>
+			<Suspense>
+				<LazyBlogForm
+					mode="create"
+					@cancel="
+						newPostOpen = false;
+						newPostFullscreen = false;
+					"
+					@submit="
+						newPostOpen = false;
+						newPostFullscreen = false;
+						refreshPosts();
+					"
+				/>
+				<template #fallback>
+					<LoadingSpinner class="mx-auto my-20" />
+				</template>
+			</Suspense>
 		</template>
 	</UModal>
 	<UModal
@@ -171,10 +177,15 @@
 		class="min-w-140"
 	>
 		<template #body>
-			<LazySettingsForm
-				@cancel="settingsOpen = false"
-				@submit="settingsOpen = false"
-			/>
+			<Suspense>
+				<LazySettingsForm
+					@cancel="settingsOpen = false"
+					@submit="settingsOpen = false"
+				/>
+				<template #fallback>
+					<LoadingSpinner class="mx-auto my-20" />
+				</template>
+			</Suspense>
 		</template>
 	</UModal>
 	<UModal
@@ -184,7 +195,12 @@
 		class="max-w-[90vw] w-full"
 	>
 		<template #body>
-			<LazyAnalyticsDashboard v-if="analyticsOpen" />
+			<Suspense v-if="analyticsOpen">
+				<LazyAnalyticsDashboard />
+				<template #fallback>
+					<LoadingSpinner class="mx-auto my-20" />
+				</template>
+			</Suspense>
 		</template>
 	</UModal>
 	<UModal

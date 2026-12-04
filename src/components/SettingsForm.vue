@@ -1,12 +1,9 @@
 <template>
 	<div
 		v-if="initialLoading"
-		class="flex items-center justify-center p-8"
+		class="flex justify-center py-20"
 	>
-		<div class="flex flex-col items-center gap-2">
-			<div class="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
-			<p class="text-sm text-gray-600">Loading settings...</p>
-		</div>
+		<LoadingSpinner />
 	</div>
 	<UForm
 		v-else

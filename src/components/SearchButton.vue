@@ -14,6 +14,7 @@
 				:groups="groups"
 				placeholder="Search Posts..."
 				close
+				@update:open="open = $event"
 			/>
 		</template>
 	</UModal>

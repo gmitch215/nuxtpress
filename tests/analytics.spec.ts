@@ -22,6 +22,20 @@ test.describe('analytics dashboard', () => {
 		expect(res.status()).toBe(403);
 	});
 
+	test('analytics shows a spinner until the summary loads', async ({ context, page }) => {
+		await loginContext(context);
+		await page.goto('/');
+		await waitForHydration(page);
+		await page.route('**/api/analytics/summary**', async (route) => {
+			await new Promise((resolve) => setTimeout(resolve, 1000));
+			await route.continue();
+		});
+		await page.getByTitle('Analytics').click();
+		await expect(page.getByRole('status', { name: 'Loading' }).first()).toBeVisible();
+		await expect(page.getByText(/unique visitors/i)).toHaveCount(0);
+		await expect(page.getByText(/unique visitors/i).first()).toBeVisible({ timeout: 5000 });
+	});
+
 	test('admin can open the analytics modal and see KPIs', async ({ context, page, request }) => {
 		const post = await createPost(request, {
 			title: 'Analytics test post',
