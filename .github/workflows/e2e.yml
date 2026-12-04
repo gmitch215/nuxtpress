@@ -50,6 +50,12 @@ jobs:
         env:
           CI: '1'
 
+      - name: Setup Node
+        if: always()
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
       - name: Collect server coverage
         if: always()
         run: bun run coverage:server
