@@ -368,3 +368,24 @@ test.describe('post accent color', () => {
 		await expect(page.locator('input[type="color"]')).toHaveCount(0);
 	});
 });
+
+test.describe('editor fields', () => {
+	test('the slug follows the title, and tags are added and removed', async ({ context, page }) => {
+		await openEditor(page, context);
+		await page.getByPlaceholder('Enter post title').fill('Tag And Slug Check');
+		await expect(page.getByPlaceholder('post-slug')).toHaveValue('tag-and-slug-check');
+
+		const tag = page.getByPlaceholder('Add a tag');
+		await tag.fill('travel');
+		await tag.press('Enter');
+		await tag.fill('food');
+		await page.getByRole('button', { name: 'Add', exact: true }).click();
+
+		await expect(page.getByText('travel', { exact: true })).toBeVisible();
+		await expect(page.getByText('food', { exact: true })).toBeVisible();
+
+		await page.getByText('travel', { exact: true }).click();
+		await expect(page.getByText('travel', { exact: true })).toHaveCount(0);
+		await expect(page.getByText('food', { exact: true })).toBeVisible();
+	});
+});

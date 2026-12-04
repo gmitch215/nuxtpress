@@ -1,6 +1,7 @@
 import { expect, test } from './fixtures';
 import { loginContext } from './utils/auth';
 import { waitForHydration } from './utils/hydration';
+import { createPost, deletePost } from './utils/posts';
 
 test.describe('home page', () => {
 	test('shows a spinner instead of a zero count while posts load', async ({ page }) => {
@@ -24,6 +25,29 @@ test.describe('home page', () => {
 		await expect(search).toBeVisible();
 		await page.getByRole('button', { name: 'Close' }).click();
 		await expect(search).toBeHidden();
+	});
+
+	test('a search result opens its post and closes the palette', async ({ page, request }) => {
+		const title = `Palette Result ${Date.now()}`;
+		const post = await createPost(request, {
+			title,
+			slug: `palette-${Date.now()}`,
+			content: 'A post the search palette should find and open.'
+		});
+
+		try {
+			await page.goto('/');
+			await waitForHydration(page);
+			await page.getByRole('button', { name: 'Search Posts' }).click();
+			await page.getByPlaceholder('Search Posts...').fill(title);
+
+			const palette = page.locator('[role="dialog"][data-slot="content"]');
+			await palette.getByText(title, { exact: true }).click();
+			await expect(page).toHaveURL(new RegExp(`${post.slug}$`));
+			await expect(palette).toHaveCount(0);
+		} finally {
+			await deletePost(request, post.id);
+		}
 	});
 
 	test('settings shows a spinner until the form loads', async ({ context, page }) => {
