@@ -248,10 +248,11 @@ test.describe('post creation, viewing, deletion', () => {
 			await expect(page.getByRole('heading', { name: 'Escape Closes Editor' })).toBeVisible();
 			await waitForHydration(page);
 			await page.locator('header button').nth(0).click();
-			await expect(page.getByRole('dialog')).toBeVisible();
+			const editor = page.locator('[role="dialog"][data-slot="content"]');
+			await expect(editor).toBeVisible();
 
 			await page.keyboard.press('Escape');
-			await expect(page.getByRole('dialog')).toBeHidden();
+			await expect(editor).toHaveCount(0);
 			await expect(page).toHaveURL(new RegExp(`${post.slug}$`));
 		} finally {
 			await deletePost(request, post.id);
