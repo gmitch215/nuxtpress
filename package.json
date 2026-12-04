@@ -22,7 +22,7 @@
     "dev:session-kv-test": "bun scripts/reset-test-data.mjs .data-session-kv-test && NUXT_PASSWORD= NUXTPRESS_SESSION_KV=1 NUXTPRESS_DATA_DIR=.data-session-kv-test NUXTPRESS_BUILD_DIR=.nuxt-session-kv-test NUXT_IGNORE_LOCK=1 bunx nuxi dev --no-restart --host 127.0.0.1 --port 8789"
   },
   "overrides": {
-    "typescript": "5.9.3"
+    "typescript": "7.0.2"
   },
   "dependencies": {
     "@cloudflare/workers-types": "^5.20261202.1",
@@ -74,7 +74,7 @@
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "sass": "^1.108.2",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.0",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.171.0"
   },
