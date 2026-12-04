@@ -59,6 +59,8 @@ export default defineEventHandler(async (event) => {
 		thumbnail: thumbnailString,
 		thumbnailUrl: post.thumbnail_url || null,
 		tags: tagsString,
+		pinned: user.role === 'administrator' && data.pinned,
+		color: data.color || null,
 		authorId: user.id,
 		createdAt: now,
 		updatedAt: now

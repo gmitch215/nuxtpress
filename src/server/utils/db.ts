@@ -6,7 +6,7 @@ import { rowsOf } from '~/shared/rows';
 let isInitialized = false;
 let initPromise: Promise<void> | null = null;
 
-const CURRENT_MIGRATION_VERSION = 7;
+const CURRENT_MIGRATION_VERSION = 8;
 const MIGRATION_VERSION_KEY = 'nuxtpress:db_migration_version';
 export const SETUP_COMPLETED_KV_KEY = 'nuxtpress:setup_completed';
 
@@ -222,6 +222,8 @@ async function runSchemaMigrations() {
 
 	await ensureColumn('blog_posts', 'type', "TEXT NOT NULL DEFAULT 'article'");
 	await ensureColumn('blog_posts', 'media', 'TEXT');
+	await ensureColumn('blog_posts', 'pinned', 'INTEGER NOT NULL DEFAULT 0');
+	await ensureColumn('blog_posts', 'color', 'TEXT');
 
 	await db.run(sql`
 		CREATE TABLE IF NOT EXISTS subscribers (

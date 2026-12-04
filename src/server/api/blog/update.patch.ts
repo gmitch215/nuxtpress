@@ -80,6 +80,8 @@ export default defineEventHandler(async (event) => {
 				? {}
 				: { thumbnailUrl: post.thumbnail_url || null }),
 			tags: post.tags.join(','),
+			color: data.color || null,
+			...(user.role === 'administrator' ? { pinned: data.pinned } : {}),
 			updatedAt: new Date()
 		})
 		.where(eq(blogPosts.id, post.id));

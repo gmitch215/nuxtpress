@@ -41,7 +41,9 @@ export const blogPosts = sqliteTable(
 		updatedAt: integer('updated_at', { mode: 'timestamp_ms' })
 			.notNull()
 			.default(sql`(unixepoch() * 1000)`),
-		tags: text('tags')
+		tags: text('tags'),
+		pinned: integer('pinned', { mode: 'boolean' }).notNull().default(false),
+		color: text('color')
 	},
 	(table) => [
 		index('idx_blog_posts_slug').on(table.slug),

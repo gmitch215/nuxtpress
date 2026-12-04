@@ -185,6 +185,38 @@
 			</div>
 		</UFormField>
 
+		<UFormField
+			label="Accent Color"
+			name="color"
+			help="Replaces the site color on this post. Leave empty to use the site color."
+		>
+			<div class="flex items-center gap-2">
+				<input
+					v-model="state.color"
+					type="color"
+					class="h-9 w-16 cursor-pointer rounded border border-gray-300 dark:border-gray-700"
+					:disabled="loading"
+				/>
+				<UButton
+					v-if="state.color"
+					color="neutral"
+					variant="outline"
+					:disabled="loading"
+					@click="state.color = ''"
+				>
+					Clear
+				</UButton>
+			</div>
+		</UFormField>
+
+		<UCheckbox
+			v-if="isAdmin"
+			v-model="state.pinned"
+			label="Pin to Top"
+			description="Show this post first on the home page and its year pages"
+			:disabled="loading"
+		/>
+
 		<UCheckbox
 			v-if="mode !== 'edit' && settings.subscriptions"
 			v-model="notifySubscribers"
@@ -329,6 +361,7 @@ const emit = defineEmits<{
 }>();
 
 const { addPost, updatePost } = useBlogPosts();
+const { isAdmin } = useLogin();
 const { settings } = useSettings();
 const notifySubscribers = ref(true);
 const { drafts, fetchDrafts, saveDraft } = useDrafts();
@@ -340,7 +373,9 @@ const state = reactive<BlogPostInput>({
 	media: props.initialData?.media ? [...props.initialData.media] : [],
 	content: props.initialData?.content || '',
 	thumbnail_url: props.initialData?.thumbnail_url || '',
-	tags: props.initialData?.tags || []
+	tags: props.initialData?.tags || [],
+	pinned: props.initialData?.pinned ?? false,
+	color: props.initialData?.color || ''
 });
 
 const typeOptions = POST_TYPES.map((value) => ({
@@ -404,7 +439,9 @@ function applyPost(post: Partial<BlogPostInput>) {
 		media: post.media ? [...post.media] : [],
 		content: post.content || '',
 		thumbnail_url: post.thumbnail_url || '',
-		tags: post.tags || []
+		tags: post.tags || [],
+		pinned: post.pinned ?? false,
+		color: post.color || ''
 	});
 	editorKey.value++;
 }

@@ -14,6 +14,8 @@ export type BlogPost = {
 	tags: string[];
 	author_id?: string | null;
 	author?: PublicUser | null;
+	pinned: boolean;
+	color?: string;
 };
 
 export type BlogPostData = Omit<BlogPost, 'id' | 'created_at' | 'updated_at' | 'author'>;
@@ -56,6 +58,8 @@ export type BlogPostSummary = {
 	tags: string[];
 	author_id?: string | null;
 	author?: PublicUser | null;
+	pinned?: boolean;
+	color?: string;
 };
 
 export type UrlStyle = 'dated' | 'slug';

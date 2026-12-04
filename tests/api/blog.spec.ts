@@ -1,7 +1,81 @@
 import { expect, test } from '../fixtures';
 import { loginViaApi } from '../utils/auth';
+import { deletePost, listPosts } from '../utils/posts';
+import { createUser, deleteUser } from '../utils/users';
 
 test.describe('blog API', () => {
+	test('color is stored, bad colors are rejected, only admins can pin', async ({ request }) => {
+		const author = await createUser(request);
+		const stamp = Date.now();
+		const content = 'Pinning and accent color test content, long enough to pass validation.';
+
+		await loginViaApi(request);
+		const badColor = await request.post('/api/blog/create', {
+			data: {
+				post: { title: 'Bad Color', slug: `bad-color-${stamp}`, content, tags: [], color: 'red' }
+			}
+		});
+		expect(badColor.status()).toBe(400);
+
+		const colored = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: 'Colored',
+						slug: `colored-${stamp}`,
+						content,
+						tags: [],
+						color: '#ff0000'
+					}
+				}
+			})
+		).json();
+
+		await loginViaApi(request, author);
+		const authorPinned = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: 'Author Pin',
+						slug: `author-pin-${stamp}`,
+						content,
+						tags: [],
+						pinned: true
+					}
+				}
+			})
+		).json();
+
+		await loginViaApi(request);
+		const adminPinned = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: { title: 'Admin Pin', slug: `admin-pin-${stamp}`, content, tags: [], pinned: true }
+				}
+			})
+		).json();
+
+		try {
+			const found = await (
+				await request.get('/api/blog/find', { params: { slug: `colored-${stamp}` } })
+			).json();
+			expect(found.color).toBe('#ff0000');
+
+			const authorFound = await (
+				await request.get('/api/blog/find', { params: { slug: `author-pin-${stamp}` } })
+			).json();
+			expect(authorFound.pinned).toBe(false);
+
+			const ids = (await listPosts(request)).map((post: { id: string }) => post.id);
+			expect(ids.indexOf(adminPinned.id)).toBeLessThan(ids.indexOf(colored.id));
+		} finally {
+			await deletePost(request, colored.id);
+			await deletePost(request, authorPinned.id);
+			await deletePost(request, adminPinned.id);
+			await deleteUser(request, author.id);
+		}
+	});
+
 	test('GET /api/blog/list is public and returns array', async ({ request }) => {
 		const res = await request.get('/api/blog/list');
 		expect(res.ok()).toBe(true);

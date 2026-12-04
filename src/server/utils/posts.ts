@@ -92,6 +92,8 @@ const summarySelect = {
 	createdAt: blogPosts.createdAt,
 	updatedAt: blogPosts.updatedAt,
 	tags: blogPosts.tags,
+	pinned: blogPosts.pinned,
+	color: blogPosts.color,
 	authorUsername: users.username,
 	authorDisplayName: users.displayName,
 	authorRole: users.role,
@@ -111,6 +113,8 @@ type SummaryRow = {
 	createdAt: Date;
 	updatedAt: Date;
 	tags: string | null;
+	pinned: boolean;
+	color: string | null;
 	authorUsername: string | null;
 	authorDisplayName: string | null;
 	authorRole: string | null;
@@ -147,7 +151,9 @@ function rowToSummary(row: SummaryRow): BlogPostSummary {
 		updated_at: new Date(row.updatedAt),
 		tags: parseTags(row.tags),
 		author_id: row.authorId ?? null,
-		author: rowToAuthor(row)
+		author: rowToAuthor(row),
+		pinned: row.pinned,
+		color: row.color ?? undefined
 	};
 }
 
@@ -173,7 +179,7 @@ export async function listPostSummaries(): Promise<BlogPostSummary[]> {
 		.select(summarySelect)
 		.from(blogPosts)
 		.leftJoin(users, eq(blogPosts.authorId, users.id))
-		.orderBy(desc(blogPosts.createdAt))) as SummaryRow[];
+		.orderBy(desc(blogPosts.pinned), desc(blogPosts.createdAt))) as SummaryRow[];
 
 	const summaries = rows.map(rowToSummary);
 
@@ -225,7 +231,9 @@ export async function listFullPosts(limit = 50): Promise<BlogPost[]> {
 		updated_at: new Date(row.updatedAt),
 		tags: parseTags(row.tags),
 		author_id: row.authorId ?? null,
-		author: rowToAuthor(row)
+		author: rowToAuthor(row),
+		pinned: row.pinned,
+		color: row.color ?? undefined
 	}));
 }
 

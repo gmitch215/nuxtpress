@@ -1,12 +1,12 @@
 <template>
-	<article class="w-full px-18 max-w-4xl mx-auto py-8">
+	<article
+		class="w-full px-18 max-w-4xl mx-auto py-8 post-accent"
+		:style="accentStyle"
+	>
 		<div class="space-y-6">
 			<header class="space-y-4">
 				<div class="flex items-center">
-					<h1
-						class="text-4xl font-bold border-l-6 -ml-5 pl-3"
-						:style="`border-color: ${settings.themeColor || $config.public.themeColor}`"
-					>
+					<h1 class="text-4xl font-bold border-l-6 -ml-5 pl-3 border-(--post-accent)">
 						{{ post.title }}
 					</h1>
 					<UButton
@@ -68,7 +68,7 @@
 
 			<span
 				v-if="post.type === 'article' && readMinutes"
-				:style="`color: ${settings.themeColor || $config.public.themeColor}`"
+				class="text-(--accent-text)"
 				>{{ readMinutes }} min. read</span
 			>
 			<MediaSlideshow
@@ -135,6 +135,10 @@ import { formatDate, type BlogPost } from '~/shared/types';
 const props = defineProps<{ post: BlogPost }>();
 
 const { settings } = useSettings();
+const config = useRuntimeConfig();
+const accentStyle = computed(() => ({
+	'--post-accent': props.post.color || settings.value.themeColor || config.public.themeColor
+}));
 const { loggedIn } = useLogin();
 const { renderMarkdown, prepareMarkdown } = useMarkdown();
 const { sanitizeHtml } = useSanitizeHtml();

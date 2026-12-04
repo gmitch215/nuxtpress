@@ -1,9 +1,33 @@
 import { expect, test } from './fixtures';
-import { loginContext } from './utils/auth';
+import { loginContext, loginViaApi } from './utils/auth';
 import { waitForHydration } from './utils/hydration';
 import { createPost, deletePost } from './utils/posts';
 
 test.describe('post creation, viewing, deletion', () => {
+	test('a post color replaces the accent on its page', async ({ page, request }) => {
+		const slug = `accent-${Date.now()}`;
+		await loginViaApi(request);
+		const post = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: 'Accent',
+						slug,
+						content: 'Accent color test content, long enough to pass validation.',
+						tags: [],
+						color: '#ff0000'
+					}
+				}
+			})
+		).json();
+		try {
+			await page.goto(`/${slug}`);
+			await expect(page.locator('article')).toHaveAttribute('style', /--post-accent:\s*#ff0000/);
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+
 	test('create post via API and view it on home', async ({ page, request }) => {
 		const slug = `test-post-${Date.now()}`;
 		const post = await createPost(request, {

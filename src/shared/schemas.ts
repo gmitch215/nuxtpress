@@ -81,7 +81,13 @@ const blogPostBase = z.object({
 			'Must be a valid URL'
 		)
 		.optional(),
-	tags: z.array(z.string().max(50, 'Tag must be 50 characters or less')).default([])
+	tags: z.array(z.string().max(50, 'Tag must be 50 characters or less')).default([]),
+	pinned: z.boolean().default(false),
+	color: z
+		.string()
+		.regex(/^#([0-9A-F]{3}){1,2}$/i, 'Post color must be a valid hex color')
+		.optional()
+		.or(z.literal(''))
 });
 
 type PostRuleInput = {
@@ -153,6 +159,8 @@ export const settingsSchema = z.object({
 		.optional()
 		.or(z.literal('')),
 	bio: z.string().max(500, 'Bio must be 500 characters or less').optional(),
+	orcid: z.string().max(100, 'ORCID must be 100 characters or less').optional(),
+	gitlab: z.string().max(100, 'GitLab must be 100 characters or less').optional(),
 	urlStyle: z.enum(['dated', 'slug']).optional(),
 	message: z
 		.object({

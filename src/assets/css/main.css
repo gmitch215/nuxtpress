@@ -1,3 +1,15 @@
 @import 'tailwindcss';
 @import '@nuxt/ui';
 @import './prose.scss';
+
+.post-accent {
+	--accent-text: color-mix(in oklab, var(--post-accent) 80%, black);
+}
+
+.dark .post-accent {
+	--accent-text: color-mix(in oklab, var(--post-accent) 70%, white);
+}
+
+.post-accent .prose a {
+	color: var(--accent-text);
+}

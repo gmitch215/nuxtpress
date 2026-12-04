@@ -93,6 +93,8 @@ export default defineEventHandler(async (event) => {
 			createdAt: blogPosts.createdAt,
 			updatedAt: blogPosts.updatedAt,
 			tags: blogPosts.tags,
+			pinned: blogPosts.pinned,
+			color: blogPosts.color,
 			authorUsername: users.username,
 			authorDisplayName: users.displayName,
 			authorRole: users.role,
@@ -127,6 +129,8 @@ export default defineEventHandler(async (event) => {
 			firstMediaKey: parseMedia(row.media)[0]?.key
 		}),
 		tags: parseTags(row.tags),
+		pinned: row.pinned,
+		color: row.color ?? undefined,
 		author_id: row.authorId ?? null,
 		author: author ? { ...author, bio: row.authorBio ?? null } : null
 	} as BlogPost;
