@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import type { APIRequestContext, BrowserContext, Page } from '@playwright/test';
 import { expect, test } from './fixtures';
 import { loginContext, loginViaApi } from './utils/auth';
 import { waitForHydration } from './utils/hydration';
@@ -73,7 +73,7 @@ test.describe('editor image sizing', () => {
 			await page.locator('h1').locator('xpath=following-sibling::button[1]').click();
 			await expect(page.locator('.ProseMirror img')).toHaveAttribute('style', /300px/);
 			await page.getByRole('button', { name: 'Update Post' }).click();
-			await expect(page.getByText('Post Updated')).toBeVisible();
+			await expect(page.getByText('Post Updated', { exact: true })).toBeVisible();
 
 			const saved = await (await request.get('/api/blog/find', { params: { slug } })).json();
 			expect(saved.content).toContain('width="300"');
@@ -258,5 +258,113 @@ test.describe('favicon upload', () => {
 		expect(icon.headers()['content-type']).toMatch(/^image\/(png|webp)$/);
 		const settings = await (await request.get('/api/settings')).json();
 		expect(settings.faviconPng).toBe('/favicon.png');
+	});
+});
+
+async function createImagePost(request: APIRequestContext, slug: string) {
+	const src = `data:image/png;base64,${makePng(120, 80).toString('base64')}`;
+	await loginViaApi(request);
+	const res = await request.post('/api/blog/create', {
+		data: {
+			post: {
+				title: 'Resizable Image',
+				slug,
+				content: `<img src="${src}" alt="pixel" width="120">\n\nA resizable image, long enough to pass validation.`,
+				tags: []
+			}
+		}
+	});
+	return res.json();
+}
+
+async function openPostEditor(context: BrowserContext, page: Page, slug: string) {
+	await loginContext(context);
+	await page.goto(`/${slug}`);
+	await waitForHydration(page);
+	await page.locator('h1').locator('xpath=following-sibling::button[1]').click();
+	await expect(page.locator('.ProseMirror img')).toBeVisible();
+}
+
+test.describe('editor image resizing', () => {
+	test('clicking an image selects it and shows resize handles', async ({
+		context,
+		page,
+		request
+	}) => {
+		const slug = `select-${Date.now()}`;
+		const post = await createImagePost(request, slug);
+		try {
+			await openPostEditor(context, page, slug);
+			const image = page.locator('.ProseMirror img');
+			await image.click();
+
+			await expect(page.locator('[data-resize-handle]')).toHaveCount(4);
+			await expect(page.locator('[data-resize-handle="bottom-right"]')).toBeVisible();
+			await expect(image).toHaveCSS('outline-style', 'solid');
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+
+	test('reopening and saving a post keeps its inline image', async ({ context, page, request }) => {
+		const slug = `keep-${Date.now()}`;
+		const post = await createImagePost(request, slug);
+		try {
+			await openPostEditor(context, page, slug);
+			await page.getByRole('button', { name: 'Update Post' }).click();
+			await expect(page.getByText('Post Updated', { exact: true })).toBeVisible();
+
+			const saved = await (await request.get('/api/blog/find', { params: { slug } })).json();
+			expect(saved.content).toContain('src="data:image/png;base64,');
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+
+	test('dragging a corner resizes the image and the new width is saved', async ({
+		context,
+		page,
+		request
+	}) => {
+		const slug = `drag-${Date.now()}`;
+		const post = await createImagePost(request, slug);
+		try {
+			await openPostEditor(context, page, slug);
+			await page.locator('.ProseMirror img').click();
+			const handle = await page.locator('[data-resize-handle="bottom-right"]').boundingBox();
+			if (!handle) throw new Error('bottom-right resize handle was not rendered');
+
+			const x = handle.x + handle.width / 2;
+			const y = handle.y + handle.height / 2;
+			await page.mouse.move(x, y);
+			await page.mouse.down();
+			await page.mouse.move(x + 80, y + 50, { steps: 10 });
+			await page.mouse.up();
+
+			await page.getByRole('button', { name: 'Update Post' }).click();
+			await expect(page.getByText('Post Updated', { exact: true })).toBeVisible();
+			const saved = await (await request.get('/api/blog/find', { params: { slug } })).json();
+			expect(Number(saved.content.match(/width="(\d+)"/)?.[1])).toBeGreaterThan(150);
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+});
+
+test.describe('post accent color', () => {
+	test('the accent is off by default and the picker shows only when it is on', async ({
+		context,
+		page
+	}) => {
+		await openEditor(page, context);
+
+		const toggle = page.getByRole('checkbox', { name: 'Custom accent color' });
+		await expect(toggle).not.toBeChecked();
+		await expect(page.locator('input[type="color"]')).toHaveCount(0);
+
+		await toggle.check();
+		await expect(page.locator('input[type="color"]')).toBeVisible();
+		await toggle.uncheck();
+		await expect(page.locator('input[type="color"]')).toHaveCount(0);
 	});
 });

@@ -85,7 +85,14 @@ const SizedImage = Image.extend({
 		return `<img src="${src}" alt="${String(alt).replace(/"/g, '&quot;')}" width="${width}">`;
 	}
 }).configure({
-	resize: { enabled: true, alwaysPreserveAspectRatio: true, minWidth: 80 }
+	// tiptap skips data: images in parsed html unless this is set, so reopening a post dropped them
+	allowBase64: true,
+	resize: {
+		enabled: true,
+		directions: ['top-left', 'top-right', 'bottom-left', 'bottom-right'],
+		alwaysPreserveAspectRatio: true,
+		minWidth: 80
+	}
 });
 
 const toast = useToast();
