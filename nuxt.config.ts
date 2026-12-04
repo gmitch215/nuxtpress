@@ -81,8 +81,14 @@ export default defineNuxtConfig({
 			patreon: process.env.NUXT_PUBLIC_PATREON || '',
 			linkedin: process.env.NUXT_PUBLIC_LINKEDIN || '',
 			discord: process.env.NUXT_PUBLIC_DISCORD || '',
-			supportEmail: process.env.NUXT_PUBLIC_SUPPORT_EMAIL || ''
+			supportEmail: process.env.NUXT_PUBLIC_SUPPORT_EMAIL || '',
+			orcid: process.env.NUXT_PUBLIC_ORCID || '',
+			gitlab: process.env.NUXT_PUBLIC_GITLAB || ''
 		}
+	},
+	ui: {
+		// replaces the default list, so the built-in names are repeated
+		theme: { colors: ['secondary', 'success', 'info', 'warning', 'error', 'feed', 'team', 'mail'] }
 	},
 	ssr: true,
 	compatibilityDate: '2025-12-13',
