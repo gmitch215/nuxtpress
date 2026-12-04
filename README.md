@@ -102,22 +102,24 @@ As of v1.4.0 the password only works because it is stored as a normal password h
 
 These can be configured via environment variables or through the admin panel after logging in:
 
-| Variable                    | Description            | Default                       |
-| --------------------------- | ---------------------- | ----------------------------- |
-| `NUXT_PUBLIC_SITE_URL`      | Your blog's public URL | `https://nuxtpress.pages.dev` |
-| `NUXT_PUBLIC_NAME`          | Your blog name         | `NuxtPress`                   |
-| `NUXT_PUBLIC_DESCRIPTION`   | Blog description       | `My NuxtPress blog`           |
-| `NUXT_PUBLIC_AUTHOR`        | Author name            | `Gregory Mitchell`            |
-| `NUXT_PUBLIC_THEME_COLOR`   | Theme color (hex)      | `#1e40af`                     |
-| `NUXT_PUBLIC_FAVICON`       | Favicon URL            | `/_favicon.ico`               |
-| `NUXT_PUBLIC_FAVICON_PNG`   | PNG favicon URL        | `/_favicon.png`               |
-| `NUXT_PUBLIC_GITHUB`        | GitHub profile URL     | _(empty)_                     |
-| `NUXT_PUBLIC_INSTAGRAM`     | Instagram profile URL  | _(empty)_                     |
-| `NUXT_PUBLIC_TWITTER`       | Twitter/X profile URL  | _(empty)_                     |
-| `NUXT_PUBLIC_PATREON`       | Patreon profile URL    | _(empty)_                     |
-| `NUXT_PUBLIC_LINKEDIN`      | LinkedIn profile URL   | _(empty)_                     |
-| `NUXT_PUBLIC_DISCORD`       | Discord server URL     | _(empty)_                     |
-| `NUXT_PUBLIC_SUPPORT_EMAIL` | Support email address  | _(empty)_                     |
+| Variable                    | Description             | Default                       |
+| --------------------------- | ----------------------- | ----------------------------- |
+| `NUXT_PUBLIC_SITE_URL`      | Your blog's public URL  | `https://nuxtpress.pages.dev` |
+| `NUXT_PUBLIC_NAME`          | Your blog name          | `NuxtPress`                   |
+| `NUXT_PUBLIC_DESCRIPTION`   | Blog description        | `My NuxtPress blog`           |
+| `NUXT_PUBLIC_AUTHOR`        | Author name             | `Gregory Mitchell`            |
+| `NUXT_PUBLIC_THEME_COLOR`   | Theme color (hex)       | `#1e40af`                     |
+| `NUXT_PUBLIC_FAVICON`       | Favicon URL             | `/_favicon.ico`               |
+| `NUXT_PUBLIC_FAVICON_PNG`   | PNG favicon URL         | `/_favicon.png`               |
+| `NUXT_PUBLIC_GITHUB`        | GitHub profile URL      | _(empty)_                     |
+| `NUXT_PUBLIC_INSTAGRAM`     | Instagram profile URL   | _(empty)_                     |
+| `NUXT_PUBLIC_TWITTER`       | Twitter/X profile URL   | _(empty)_                     |
+| `NUXT_PUBLIC_PATREON`       | Patreon profile URL     | _(empty)_                     |
+| `NUXT_PUBLIC_LINKEDIN`      | LinkedIn profile URL    | _(empty)_                     |
+| `NUXT_PUBLIC_ORCID`         | ORCID iD or profile URL | _(empty)_                     |
+| `NUXT_PUBLIC_GITLAB`        | GitLab username or URL  | _(empty)_                     |
+| `NUXT_PUBLIC_DISCORD`       | Discord server URL      | _(empty)_                     |
+| `NUXT_PUBLIC_SUPPORT_EMAIL` | Support email address   | _(empty)_                     |
 
 **How to set environment variables:**
 
@@ -266,6 +268,7 @@ A post is an article by default. When the R2 bucket is bound, the New Post windo
 - Readers get a slideshow with arrows, dots, keyboard and swipe, or a video or audio player. The home page, archives and tag pages mark the type on each card.
 - Slideshow captions become the post's text, so search, excerpts, the feed and subscriber emails use them. The Atom feed adds an enclosure for video and music, and the sitemap lists slides and videos.
 - Uploads that no post or draft references are deleted by a daily task once they are a day old. Deleting a post deletes its files.
+- Admins can pin a post to the top of the home page and its year pages. Any author can set an accent color on a post. It replaces the site color on that post and its card border.
 
 #### Images
 
@@ -275,6 +278,7 @@ involved.
 
 - PNG, JPEG, WebP and GIF are accepted. SVG is not.
 - Photos are scaled to at most 1600 pixels and re-encoded as WebP in the browser. Each image has to fit in about 250 KB once encoded; GIFs are not re-encoded, so an animated GIF over that size is rejected.
+- Click an image in the editor to select it, then drag a corner to resize it. The width is saved with the post, so it stays after later edits.
 - The post body is limited to 500,000 characters, which includes its images.
 - Thumbnails and favicons use the same upload path. An uploaded thumbnail is served from `/thumbnails/{id}` and an uploaded favicon from `/favicon.png` or `/favicon.ico`, so neither is copied into page payloads.
 - The Atom feed leaves inline images out of entries, and subscriber emails link the thumbnail instead of embedding it.
