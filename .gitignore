@@ -31,3 +31,5 @@ playwright-results
 test-results
 coverage
 .data-setup-test
+.data-test
+.data-verify-test
