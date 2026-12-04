@@ -3,12 +3,19 @@
 		<NuxtLayout>
 			<NuxtPage />
 		</NuxtLayout>
+		<div
+			v-if="isLoading"
+			class="fixed inset-0 z-50 flex items-center justify-center bg-default/70"
+		>
+			<LoadingSpinner />
+		</div>
 	</UApp>
 </template>
 
 <script setup>
 const config = useRuntimeConfig();
 const { settings, fetchSettings } = useSettings();
+const { isLoading } = useLoadingIndicator();
 
 // fetched during ssr to prevent a flash of config values; the payload carries it into
 // hydration, so skipping when already populated avoids a duplicate request per page load

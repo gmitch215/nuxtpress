@@ -2,7 +2,7 @@ import type { BlogPost, BlogPostData, BlogPostSummary } from '~/shared/types';
 
 export function useBlogPosts() {
 	// fetched during SSR so post links are in the served HTML for crawlers and no-JS clients
-	const { data, refresh } = useAsyncData<BlogPostSummary[]>(
+	const { data, refresh, status } = useAsyncData<BlogPostSummary[]>(
 		'blog-posts',
 		() => $fetch<BlogPostSummary[]>('/api/blog/list'),
 		{ default: () => [] }
@@ -47,6 +47,7 @@ export function useBlogPosts() {
 
 	return {
 		posts,
+		loading: computed(() => status.value === 'pending'),
 		fetchPosts,
 		addPost,
 		updatePost,
@@ -70,6 +71,8 @@ export type SettingsState = {
 	linkedin?: string;
 	discord?: string;
 	supportEmail?: string;
+	orcid?: string;
+	gitlab?: string;
 	urlStyle?: 'dated' | 'slug';
 	subscriptions?: boolean;
 	media?: boolean;

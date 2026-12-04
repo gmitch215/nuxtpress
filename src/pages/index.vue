@@ -12,7 +12,7 @@
 		/>
 		<UButton
 			icon="mdi:rss"
-			color="warning"
+			color="feed"
 			variant="outline"
 			@click="feedOpen = true"
 			size="lg"
@@ -23,9 +23,9 @@
 			color="primary"
 			variant="outline"
 			size="lg"
+			title="New Post"
 			@click="newPostOpen = true"
-			>New Post</UButton
-		>
+		/>
 		<UButton
 			v-else
 			icon="mdi:account-lock"
@@ -64,7 +64,7 @@
 		<UButton
 			v-if="isAdmin"
 			icon="mdi:account-multiple"
-			color="warning"
+			color="team"
 			variant="outline"
 			size="lg"
 			title="Users"
@@ -73,7 +73,7 @@
 		<UButton
 			v-if="isAdmin"
 			icon="mdi:email-multiple-outline"
-			color="warning"
+			color="mail"
 			variant="outline"
 			size="lg"
 			title="Subscribers"
@@ -107,7 +107,10 @@
 			</UButton>
 		</div>
 	</div>
-	<BlogPostGroup :posts="posts" />
+	<BlogPostGroup
+		:posts="posts"
+		:loading="loading"
+	/>
 	<UModal
 		v-model:open="loginOpen"
 		title="Admin Login"
@@ -228,7 +231,7 @@
 </template>
 
 <script setup lang="ts">
-const { posts, fetchPosts } = useBlogPosts();
+const { posts, loading, fetchPosts } = useBlogPosts();
 const { loggedIn, isAdmin, logout } = useLogin();
 const { settings, fetchSettings } = useSettings();
 

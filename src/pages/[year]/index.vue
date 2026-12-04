@@ -29,7 +29,10 @@
 			</div>
 
 			<div v-if="filteredPosts.length > 0">
-				<BlogPostGroup :posts="filteredPosts" />
+				<BlogPostGroup
+					:posts="filteredPosts"
+					:loading="loading"
+				/>
 			</div>
 			<div
 				v-else
@@ -50,7 +53,7 @@
 </template>
 
 <script setup lang="ts">
-const { posts } = useBlogPosts();
+const { posts, loading } = useBlogPosts();
 const route = useRoute();
 const { settings } = useSettings();
 const config = useRuntimeConfig();
