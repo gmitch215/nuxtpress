@@ -54,7 +54,7 @@ jobs:
         if: always()
         uses: actions/setup-node@v5
         with:
-          node-version: 24
+          node-version: 26
 
       - name: Collect server coverage
         if: always()
