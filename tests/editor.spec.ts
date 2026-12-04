@@ -45,6 +45,44 @@ async function pasteLargeImage(page: Page, type = 'image/png') {
 	}, type);
 }
 
+test.describe('editor image sizing', () => {
+	test('an image width survives opening and saving the post', async ({
+		context,
+		page,
+		request
+	}) => {
+		const slug = `sized-${Date.now()}`;
+		await loginViaApi(request);
+		const post = await (
+			await request.post('/api/blog/create', {
+				data: {
+					post: {
+						title: 'Sized Image',
+						slug,
+						content:
+							'<img src="https://example.com/a.png" alt="a" width="300">\n\nSized image round trip, long enough to pass validation.',
+						tags: []
+					}
+				}
+			})
+		).json();
+		try {
+			await loginContext(context);
+			await page.goto(`/${slug}`);
+			await waitForHydration(page);
+			await page.locator('h1').locator('xpath=following-sibling::button[1]').click();
+			await expect(page.locator('.ProseMirror img')).toHaveAttribute('style', /300px/);
+			await page.getByRole('button', { name: 'Update Post' }).click();
+			await expect(page.getByText('Post Updated')).toBeVisible();
+
+			const saved = await (await request.get('/api/blog/find', { params: { slug } })).json();
+			expect(saved.content).toContain('width="300"');
+		} finally {
+			await deletePost(request, post.id);
+		}
+	});
+});
+
 test.describe('editor image upload', () => {
 	test('a pasted photo is downscaled into a data URL that renders in the editor', async ({
 		context,

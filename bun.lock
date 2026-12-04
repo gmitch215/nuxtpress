@@ -16,6 +16,7 @@
         "@nuxtjs/sitemap": "^9.3.0",
         "@tiptap/extension-audio": "^3.35.1",
         "@tiptap/extension-emoji": "^3.35.1",
+        "@tiptap/extension-image": "^3.35.1",
         "@tiptap/extension-text-align": "^3.35.1",
         "@tiptap/extension-youtube": "^3.35.1",
         "@types/luxon": "^3.7.6",

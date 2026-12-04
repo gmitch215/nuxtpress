@@ -59,7 +59,7 @@ const EMPTY_TAGS = new Set(['input', 'meta', 'link', 'base']);
 const ALLOWED_ATTRS: Record<string, ReadonlySet<string>> = {
 	'*': new Set(['class', 'title']),
 	a: new Set(['href', 'target', 'rel']),
-	img: new Set(['src', 'alt', 'loading', 'decoding'])
+	img: new Set(['src', 'alt', 'width', 'loading', 'decoding'])
 };
 
 // a tag is only recognised when it fits this grammar; anything else is escaped as text
@@ -120,6 +120,7 @@ function openTag(name: string, rawAttrs: string): string {
 		const value = decodeEntities(match[2] ?? match[3] ?? match[4] ?? '').trim();
 		if (attr === 'href' && !isSafeUrl(value, 'link')) continue;
 		if (attr === 'src' && !isSafeUrl(value, 'media')) continue;
+		if (attr === 'width' && !/^\d{1,4}$/.test(value)) continue;
 		kept.set(attr, value);
 	}
 

@@ -7,6 +7,7 @@
 				Emoji.configure({ enableEmoticons: true }),
 				TextAlign.configure({ types: ['heading', 'paragraph'] }),
 				useKeyboardNavigation(),
+				SizedImage,
 				Youtube.configure({
 					controls: true,
 					nocookie: true,
@@ -17,6 +18,7 @@
 			:handlers="customHandlers"
 			:editor-props="editorProps"
 			content-type="markdown"
+			:image="false"
 			placeholder="Write your content here... (Markdown supported)"
 			class="w-full min-h-50 border border-gray-300 dark:border-gray-700 rounded-lg p-4"
 		>
@@ -40,6 +42,7 @@ import type { EditorCustomHandlers, EditorToolbarItem } from '@nuxt/ui';
 import type { Editor } from '@tiptap/core';
 import Audio from '@tiptap/extension-audio';
 import { Emoji, gitHubEmojis } from '@tiptap/extension-emoji';
+import Image from '@tiptap/extension-image';
 import { TextAlign } from '@tiptap/extension-text-align';
 import Youtube from '@tiptap/extension-youtube';
 import type { EditorView } from '@tiptap/pm/view';
@@ -66,6 +69,23 @@ watch(
 
 watch(localContent, (newValue) => {
 	emit('update:modelValue', newValue);
+});
+
+// the markdown image syntax has no size, so a resized image is written as an img tag
+const SizedImage = Image.extend({
+	addAttributes() {
+		return {
+			...this.parent?.(),
+			width: { default: null, parseHTML: (element) => element.getAttribute('width') }
+		};
+	},
+	renderMarkdown: (node) => {
+		const { src = '', alt = '', width } = node.attrs ?? {};
+		if (!width) return `![${alt}](${src})`;
+		return `<img src="${src}" alt="${String(alt).replace(/"/g, '&quot;')}" width="${width}">`;
+	}
+}).configure({
+	resize: { enabled: true, alwaysPreserveAspectRatio: true, minWidth: 80 }
 });
 
 const toast = useToast();

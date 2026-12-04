@@ -315,6 +315,12 @@ test.describe('sanitizeHtml', () => {
 
 	test('empty input and adversarial input finish quickly', () => {
 		expect(sanitizeHtml('')).toBe('');
+		expect(sanitizeHtml('<img src="https://example.com/a.png" alt="a" width="300">')).toContain(
+			'width="300"'
+		);
+		expect(
+			sanitizeHtml('<img src="https://example.com/a.png" width="300px" onerror="x()">')
+		).not.toMatch(/width|onerror/);
 		const start = performance.now();
 		sanitizeHtml('<a '.repeat(60_000));
 		sanitizeHtml('<a b="'.repeat(30_000));
