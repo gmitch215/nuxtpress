@@ -318,11 +318,21 @@ export async function drainOutbox(env: MailEnv, limit = DRAIN_BATCH): Promise<Dr
 	const name = await siteName();
 	const style = await getUrlStyle();
 	const posts = new Map<string, LoadedPost | undefined>();
+	const subscriberRows = claimed.length
+		? await db
+				.select()
+				.from(subscribers)
+				.where(
+					inArray(
+						subscribers.id,
+						claimed.map((row) => row.subscriberId)
+					)
+				)
+		: [];
+	const subscriberById = new Map(subscriberRows.map((row) => [row.id, row]));
 
 	for (const row of claimed) {
-		const subscriber = (
-			await db.select().from(subscribers).where(eq(subscribers.id, row.subscriberId)).limit(1)
-		)[0];
+		const subscriber = subscriberById.get(row.subscriberId);
 		if (!posts.has(row.postId)) posts.set(row.postId, await loadPost(row.postId));
 		const post = posts.get(row.postId);
 
