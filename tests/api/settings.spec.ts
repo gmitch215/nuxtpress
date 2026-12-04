@@ -2,6 +2,34 @@ import { expect, test } from '../fixtures';
 import { loginViaApi } from '../utils/auth';
 
 test.describe('settings API', () => {
+	test('ORCID and GitLab accept an ID or a link and store the ID', async ({ request }) => {
+		await loginViaApi(request);
+		const orcid = await request.post('/api/settings', {
+			data: { orcid: 'https://orcid.org/0000-0002-1825-0097' }
+		});
+		expect(orcid.ok()).toBe(true);
+		const gitlab = await request.post('/api/settings', {
+			data: { gitlab: 'https://gitlab.com/gitlab-org' }
+		});
+		expect(gitlab.ok()).toBe(true);
+
+		const body = await (await request.get('/api/settings')).json();
+		expect(body.orcid).toBe('0000-0002-1825-0097');
+		expect(body.gitlab).toBe('gitlab-org');
+	});
+
+	test('ORCID and GitLab reject malformed values', async ({ request }) => {
+		await loginViaApi(request);
+		for (const data of [
+			{ orcid: '0000-0002-1825' },
+			{ orcid: 'https://example.com/0000-0002-1825-0097' },
+			{ gitlab: 'bad name!' }
+		]) {
+			const res = await request.post('/api/settings', { data });
+			expect(res.status(), JSON.stringify(data)).toBe(400);
+		}
+	});
+
 	test('GET /api/settings is public', async ({ request }) => {
 		const res = await request.get('/api/settings');
 		expect(res.ok()).toBe(true);

@@ -371,6 +371,40 @@
 				</UFormField>
 
 				<UFormField
+					label="ORCID"
+					name="orcid"
+				>
+					<UInput
+						v-model="state.orcid"
+						placeholder="0000-0002-1825-0097 or https://orcid.org/0000-0002-1825-0097"
+						class="w-full"
+						:disabled="loading"
+						icon="cib:orcid"
+					/>
+
+					<template #help>
+						<span>ID or full URL</span>
+					</template>
+				</UFormField>
+
+				<UFormField
+					label="GitLab"
+					name="gitlab"
+				>
+					<UInput
+						v-model="state.gitlab"
+						placeholder="username or https://gitlab.com/username"
+						class="w-full"
+						:disabled="loading"
+						icon="cib:gitlab"
+					/>
+
+					<template #help>
+						<span>Username or full URL</span>
+					</template>
+				</UFormField>
+
+				<UFormField
 					label="Twitter/X"
 					name="twitter"
 				>
@@ -593,6 +627,8 @@ const state = reactive<SettingsInput>({
 	linkedin: '',
 	discord: '',
 	supportEmail: '',
+	orcid: '',
+	gitlab: '',
 	urlStyle: 'dated',
 	message: {
 		text: '',

@@ -44,6 +44,8 @@ const TEXT_FIELDS = [
 	'linkedin',
 	'discord',
 	'supportEmail',
+	'orcid',
+	'gitlab',
 	'urlStyle'
 ] as const;
 
@@ -94,6 +96,8 @@ export default defineEventHandler(async (event) => {
 		linkedin,
 		discord,
 		supportEmail,
+		orcid,
+		gitlab,
 		urlStyle,
 		message
 	} = body;
@@ -263,6 +267,37 @@ export default defineEventHandler(async (event) => {
 		put('nuxtpress:setting:support_email', supportEmail);
 	}
 
+	if (orcid) {
+		// accepts the bare ID or an orcid.org link; only the ID is stored
+		const orcid0 = orcid
+			.trim()
+			.replace(/\/+$/, '')
+			.replace(/^(https?:\/\/)?(www\.)?orcid\.org\//i, '');
+		if (!/^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/i.test(orcid0)) {
+			throw createError({
+				statusCode: 400,
+				statusMessage: 'ORCID must be an ID like 0000-0002-1825-0097 or an orcid.org link'
+			});
+		}
+
+		put('nuxtpress:setting:orcid', orcid0);
+	}
+
+	if (gitlab) {
+		const gitlab0 = gitlab
+			.trim()
+			.replace(/\/+$/, '')
+			.replace(/^(https?:\/\/)?(www\.)?gitlab\.com\//i, '');
+		if (!/^[A-Za-z0-9_.-]+$/.test(gitlab0)) {
+			throw createError({
+				statusCode: 400,
+				statusMessage: 'GitLab must be a username or a gitlab.com link'
+			});
+		}
+
+		put('nuxtpress:setting:gitlab', gitlab0);
+	}
+
 	if (urlStyle !== undefined) {
 		if (urlStyle !== 'dated' && urlStyle !== 'slug') {
 			throw createError({
@@ -348,6 +383,8 @@ export default defineEventHandler(async (event) => {
 		linkedin: linkedin || config.public.linkedin,
 		discord: discord || config.public.discord,
 		supportEmail: supportEmail || config.public.supportEmail,
+		orcid: orcid || config.public.orcid,
+		gitlab: gitlab || config.public.gitlab,
 		urlStyle: urlStyle || 'dated',
 		message: message || null
 	};

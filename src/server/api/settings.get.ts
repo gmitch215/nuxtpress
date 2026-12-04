@@ -29,7 +29,9 @@ const TEXT_KEYS = [
 	'patreon',
 	'linkedin',
 	'discord',
-	'support_email'
+	'support_email',
+	'orcid',
+	'gitlab'
 ] as const;
 
 export default defineEventHandler(async (event) => {
@@ -61,6 +63,8 @@ export default defineEventHandler(async (event) => {
 	const linkedin = value.linkedin || config.public.linkedin;
 	const discord = value.discord || config.public.discord;
 	const supportEmail = value.support_email || config.public.supportEmail;
+	const orcid = value.orcid || config.public.orcid;
+	const gitlab = value.gitlab || config.public.gitlab;
 	let message: {
 		text: string;
 		icon?: string | null;
@@ -111,6 +115,8 @@ export default defineEventHandler(async (event) => {
 		linkedin,
 		discord,
 		supportEmail,
+		orcid,
+		gitlab,
 		urlStyle,
 		subscriptions,
 		media: mediaAvailable(event),

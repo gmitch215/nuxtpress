@@ -126,6 +126,26 @@
 						/>
 					</NuxtLink>
 					<NuxtLink
+						v-if="settings.orcid || $config.public.orcid"
+						:to="`https://orcid.org/${settings.orcid || $config.public.orcid}`"
+						target="_blank"
+					>
+						<UIcon
+							name="cib:orcid"
+							class="size-5 sm:size-6"
+						/>
+					</NuxtLink>
+					<NuxtLink
+						v-if="settings.gitlab || $config.public.gitlab"
+						:to="`https://gitlab.com/${settings.gitlab || $config.public.gitlab}`"
+						target="_blank"
+					>
+						<UIcon
+							name="cib:gitlab"
+							class="size-5 sm:size-6"
+						/>
+					</NuxtLink>
+					<NuxtLink
 						v-if="settings.supportEmail || $config.public.supportEmail"
 						:to="`mailto:${settings.supportEmail || $config.public.supportEmail}`"
 						target="_blank"
