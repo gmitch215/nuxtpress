@@ -32,7 +32,7 @@
         "nuxt-auth-utils": "0.5.31",
         "nuxt-schema-org": "^7.1.3",
         "nuxt-viewport": "^2.6.1",
-        "xmlbuilder2": "^4.0.3",
+        "xmlbuilder2": "^5.0.0",
         "zod": "^4.6.7",
       },
       "devDependencies": {
@@ -464,13 +464,13 @@
 
     "@octokit/types": ["@octokit/types@18.0.0", "", { "dependencies": { "@octokit/openapi-types": "^29.0.1" } }, "sha512-l6bAF43PNxkJp6g+W4PjoUSSkxHomXw2nOum5CTftJz1NlV3vu93NImgOYtLf6CbBUb5j+fiuzW0PPQ5JTSvZA=="],
 
-    "@oozcitak/dom": ["@oozcitak/dom@2.0.2", "", { "dependencies": { "@oozcitak/infra": "^2.0.2", "@oozcitak/url": "^3.0.0", "@oozcitak/util": "^10.0.0" } }, "sha512-GjpKhkSYC3Mj4+lfwEyI1dqnsKTgwGy48ytZEhm4A/xnH/8z9M3ZVXKr/YGQi3uCLs1AEBS+x5T2JPiueEDW8w=="],
+    "@oozcitak/dom": ["@oozcitak/dom@5.2.1", "", { "dependencies": { "@oozcitak/infra": "^4.0.0", "@oozcitak/url": "^5.0.0", "@oozcitak/util": "^12.0.0" } }, "sha512-r4kcFzwszxE8fJBnryNaIwglqVicBGzF71QcXiScSCL4EQhBdU0avOnncFFESyKHsBIgl0LwSmi/COK3wXTdPg=="],
 
-    "@oozcitak/infra": ["@oozcitak/infra@2.0.2", "", { "dependencies": { "@oozcitak/util": "^10.0.0" } }, "sha512-2g+E7hoE2dgCz/APPOEK5s3rMhJvNxSMBrP+U+j1OWsIbtSpWxxlUjq1lU8RIsFJNYv7NMlnVsCuHcUzJW+8vA=="],
+    "@oozcitak/infra": ["@oozcitak/infra@4.0.0", "", { "dependencies": { "@oozcitak/util": "^12.0.0" } }, "sha512-xf/RoZybE6vEsgrydGDl4aQAPJs3H1KwaSjxQgmE8RlG98MITutgshmRZjBj8SQSKiVjcP08+ME38Da69xCh0Q=="],
 
-    "@oozcitak/url": ["@oozcitak/url@3.0.0", "", { "dependencies": { "@oozcitak/infra": "^2.0.2", "@oozcitak/util": "^10.0.0" } }, "sha512-ZKfET8Ak1wsLAiLWNfFkZc/BraDccuTJKR6svTYc7sVjbR+Iu0vtXdiDMY4o6jaFl5TW2TlS7jbLl4VovtAJWQ=="],
+    "@oozcitak/url": ["@oozcitak/url@5.0.0", "", { "dependencies": { "@oozcitak/infra": "^4.0.0", "@oozcitak/util": "^12.0.0" } }, "sha512-UikMp1+299NXI8i5a2UdvvExxdBhxqlj3gIN85/2Mc07CvjKVLso3ccXUftS8ZqcEdAZswi7RAVti09WW7spZA=="],
 
-    "@oozcitak/util": ["@oozcitak/util@10.0.0", "", {}, "sha512-hAX0pT/73190NLqBPPWSdBVGtbY6VOhWYK3qqHqtXQ1gK7kS2yz4+ivsN07hpJ6I3aeMtKP6J6npsEKOAzuTLA=="],
+    "@oozcitak/util": ["@oozcitak/util@12.0.0", "", {}, "sha512-DuAesQc8X0LtEiKF6/rOozub1GZtV8Ml5rQ37TjwpnZHSYKMkIGonZZgCBMGWAxyxbGvtoaTMGmWhqUnqe1tsQ=="],
 
     "@oxc-parser/binding-android-arm-eabi": ["@oxc-parser/binding-android-arm-eabi@0.159.0", "", { "os": "android", "cpu": "arm" }, "sha512-9/yHxYVeyVzS3CEilO17axbtudUEmySuCL5x4nRz63nld21u4sdxXNhAOLeLCw/c8puAu9RmMb1+FWpq6jJYeQ=="],
 
@@ -2164,7 +2164,7 @@
 
     "xml-naming": ["xml-naming@0.3.1", "", {}, "sha512-EJ9yNAfjrIz2z7chbVlj4CD3HkPxXNPD6U6LzhKEfIFlRmEHtl7CN6C0qdPGL4hplTuj2wePPgIZN8aklE/2Og=="],
 
-    "xmlbuilder2": ["xmlbuilder2@4.0.3", "", { "dependencies": { "@oozcitak/dom": "^2.0.2", "@oozcitak/infra": "^2.0.2", "@oozcitak/util": "^10.0.0", "js-yaml": "^4.1.1" } }, "sha512-bx8Q1STctnNaaDymWnkfQLKofs0mGNN7rLLapJlGuV3VlvegD7Ls4ggMjE3aUSWItCCzU0PEv45lI87iSigiCA=="],
+    "xmlbuilder2": ["xmlbuilder2@5.1.1", "", { "dependencies": { "@oozcitak/dom": "^5.2.1", "@oozcitak/infra": "^4.0.0", "@oozcitak/url": "^5.0.0", "@oozcitak/util": "^12.0.0", "js-yaml": "^4.1.1" } }, "sha512-iJhvJvZayEJwF+LHzEIfRlnJ7o3LoU3kSYivS5yBXMsK4UZQagrk6sY77l74Nv3q9PXR98dHMeGadASyd++P7A=="],
 
     "y-protocols": ["y-protocols@1.0.7", "", { "dependencies": { "lib0": "^0.2.85" }, "peerDependencies": { "yjs": "^13.0.0" } }, "sha512-YSVsLoXxO67J6eE/nV4AtFtT3QEotZf5sK5BHxFBXso7VDUT3Tx07IfA6hsu5Q5OmBdMkQVmFZ9QOA7fikWvnw=="],
 
