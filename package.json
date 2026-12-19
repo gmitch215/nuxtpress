@@ -73,7 +73,7 @@
     "prettier": "^3.10.2",
     "prettier-plugin-organize-imports": "^4.3.0",
     "prettier-plugin-tailwindcss": "^0.8.1",
-    "sass": "^1.108.2",
+    "sass": "^2.0.0",
     "typescript": "^5.9.3",
     "vue-tsc": "^3.3.14",
     "wrangler": "^4.171.0"
